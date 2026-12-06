@@ -1,0 +1,11 @@
+# depslib dependency file v1.0
+1796542980 source:d:\tugas selama kuliah\codeblocks dwiki andika\tugas besar stuta kel 2\tubes again (per)\main.cpp
+	"mll.h"
+
+1796542980 d:\tugas selama kuliah\codeblocks dwiki andika\tugas besar stuta kel 2\tubes again (per)\mll.h
+	<iostream>
+	<string>
+
+1796542980 source:d:\tugas selama kuliah\codeblocks dwiki andika\tugas besar stuta kel 2\tubes again (per)\mll.cpp
+	"mll.h"
+
