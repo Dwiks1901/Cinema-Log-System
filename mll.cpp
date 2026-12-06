@@ -1,6 +1,5 @@
 #include "mll.h"
 
-// ==================== CREATE LIST & ALOKASI ====================
 void createListFilm(ListParent &LP) {
     LP.first = NULL;
 }
@@ -29,10 +28,6 @@ adrChild alokasiPenonton(Penonton data) {
     return P;
 }
 
-// ==================== BAGIAN 1: LIST FILM (SINGLE LINKED LIST) ====================
-// PIC: Dwiki Andika
-
-// g. Find data film : 5 poin
 adrParent findFilm(ListParent LP, string id) {
     adrParent P = LP.first;
     while (P != NULL) {
@@ -44,7 +39,7 @@ adrParent findFilm(ListParent LP, string id) {
     return NULL;
 }
 
-// a. Insert data film : 5 poin (Insert Last dengan validasi ID unik)
+
 void insertFilm(ListParent &LP, Film data) {
     if (findFilm(LP, data.id) != NULL) {
         cout << "[GAGAL] ID Film '" << data.id << "' sudah digunakan! ID film harus unik." << endl;
@@ -64,7 +59,6 @@ void insertFilm(ListParent &LP, Film data) {
     cout << "[BERHASIL] Film '" << data.judul << "' (" << data.id << ") berhasil ditambahkan." << endl;
 }
 
-// d. Delete data film : 5 poin (menangani elemen pertama, tengah, dan terakhir)
 void deleteFilm(ListParent &LP, string id) {
     if (LP.first == NULL) {
         cout << "[GAGAL] List Film masih kosong." << endl;
@@ -94,7 +88,6 @@ void deleteFilm(ListParent &LP, string id) {
     delete P;
 }
 
-// j. Show all data di List Film : 5 poin
 void showAllFilm(ListParent LP) {
     if (LP.first == NULL) {
         cout << "[INFO] List Film kosong." << endl;
@@ -113,10 +106,7 @@ void showAllFilm(ListParent LP) {
     }
 }
 
-// ==================== BAGIAN 2: LIST PENONTON (DOUBLE LINKED LIST) ====================
-// PIC: Putu Keysya Natalie
 
-// h. Find data penonton : 5 poin
 adrChild findPenonton(ListChild LC, string id) {
     adrChild P = LC.first;
     while (P != NULL) {
@@ -128,7 +118,6 @@ adrChild findPenonton(ListChild LC, string id) {
     return NULL;
 }
 
-// b. Insert data penonton : 5 poin (Insert Last via pointer last dengan validasi ID unik)
 void insertPenonton(ListChild &LC, Penonton data) {
     if (findPenonton(LC, data.id) != NULL) {
         cout << "[GAGAL] ID Penonton '" << data.id << "' sudah digunakan! ID penonton harus unik." << endl;
@@ -147,7 +136,6 @@ void insertPenonton(ListChild &LC, Penonton data) {
     cout << "[BERHASIL] Penonton '" << data.nama << "' (" << data.id << ") berhasil ditambahkan." << endl;
 }
 
-// e. Delete data penonton : 5 poin (4 kasus: satu-satunya, pertama, terakhir, tengah)
 void deletePenonton(ListChild &LC, string id) {
     if (LC.first == NULL) {
         cout << "[GAGAL] List Penonton masih kosong." << endl;
@@ -182,7 +170,6 @@ void deletePenonton(ListChild &LC, string id) {
     delete P;
 }
 
-// k. Show all data di List Penonton : 5 poin
 void showAllPenonton(ListChild LC) {
     if (LC.first == NULL) {
         cout << "[INFO] List Penonton kosong." << endl;
