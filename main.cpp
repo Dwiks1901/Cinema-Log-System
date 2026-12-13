@@ -14,12 +14,10 @@ int main() {
         cout << "\n=================================" << endl;
         cout << " CINEMA LOG SYSTEM - PROGRESS 1 " << endl;
         cout << "================================" << endl;
-        cout << " LIST FILM " << endl;
         cout << "1. [a] Insert Data Film" << endl;
         cout << "2. [d] Delete Data Film" << endl;
         cout << "3. [g] Find Data Film" << endl;
         cout << "4. [j] Show All Data Film" << endl;
-        cout << " LIST PENONTON " << endl;
         cout << "5. [b] Insert Data Penonton" << endl;
         cout << "6. [e] Delete Data Penonton" << endl;
         cout << "7. [h] Find Data Penonton" << endl;
