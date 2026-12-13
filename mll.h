@@ -9,19 +9,19 @@ struct Film {
     string id;
     string judul;
     string genre;
-    int durasi; 
+    int durasi;
 };
 
 struct Penonton {
     string id;
     string nama;
-    int umur;   
+    int umur;
     string kota;
 };
 
 struct InfoRelasi {
     string tanggal;
-    int rating; 
+    int rating;
 };
 
 typedef struct elmParent *adrParent;
@@ -66,14 +66,26 @@ void createListRelasi(ListRelasi &LR);
 adrParent alokasiFilm(Film data);
 adrChild alokasiPenonton(Penonton data);
 
-void insertFilm(ListParent &LP, Film data);     
-void deleteFilm(ListParent &LP, string id);       
-adrParent findFilm(ListParent LP, string id);    
-void showAllFilm(ListParent LP);                  
+void insertFilm(ListParent &LP, Film data);
+void deleteFilm(ListParent &LP, ListRelasi &LR, string id);
+adrParent findFilm(ListParent LP, string id);
+void showAllFilm(ListParent LP);
 
-void insertPenonton(ListChild &LC, Penonton data); 
-void deletePenonton(ListChild &LC, string id);     
-adrChild findPenonton(ListChild LC, string id);   
-void showAllPenonton(ListChild LC);                
+void insertPenonton(ListChild &LC, Penonton data);
+void deletePenonton(ListChild &LC, ListRelasi &LR, string id);
+adrChild findPenonton(ListChild LC, string id);
+void showAllPenonton(ListChild LC);
 
-#endif 
+adrRelasi alokasiRelasi(adrParent P, adrChild C, InfoRelasi info);
+
+void insertRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, string idPenonton, InfoRelasi info);  
+void deleteRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, string idPenonton);                  
+adrRelasi findRelasi(ListRelasi LR, adrParent P, adrChild C);                                                       
+
+void showPenontonDariFilm(ListParent LP, ListRelasi LR, string idFilm);        
+void showFilmDariPenonton(ListChild LC, ListRelasi LR, string idPenonton);     
+void showFilmBesertaPenonton(ListParent LP, ListRelasi LR);                      
+void showPenontonBesertaFilm(ListChild LC, ListRelasi LR);                       
+int countPenontonDariFilm(ListRelasi LR, adrParent P);                           
+
+#endif
