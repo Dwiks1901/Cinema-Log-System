@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <iomanip>
 using namespace std;
 
 struct Film {
@@ -87,5 +88,13 @@ void showFilmDariPenonton(ListChild LC, ListRelasi LR, string idPenonton);
 void showFilmBesertaPenonton(ListParent LP, ListRelasi LR);                      
 void showPenontonBesertaFilm(ListChild LC, ListRelasi LR);                       
 int countPenontonDariFilm(ListRelasi LR, adrParent P);                           
+
+// ---- Fitur tambahan agar sama dengan UI web ----
+void searchFilm(ListParent LP, string keyword);
+void searchPenonton(ListChild LC, string keyword);
+void showAllRelasi(ListRelasi LR);
+void showRingkasan(ListParent LP, ListChild LC, ListRelasi LR);
+void muatDataContoh(ListParent &LP, ListChild &LC, ListRelasi &LR);
+void kosongkanData(ListParent &LP, ListChild &LC, ListRelasi &LR);
 
 #endif

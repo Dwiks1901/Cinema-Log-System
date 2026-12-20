@@ -30,25 +30,34 @@ int main() {
     int pilihan;
     do {
         cout << "\n=================================" << endl;
-        cout << " CINEMA LOG SYSTEM - PROGRESS 2 " << endl;
-        cout << "================================" << endl;
-        cout << "1. [a] Insert Data Film" << endl;
-        cout << "2. [d] Delete Data Film" << endl;
-        cout << "3. [g] Find Data Film" << endl;
-        cout << "4. [j] Show All Data Film" << endl;
-        cout << "5. [b] Insert Data Penonton" << endl;
-        cout << "6. [e] Delete Data Penonton" << endl;
-        cout << "7. [h] Find Data Penonton" << endl;
-        cout << "8. [k] Show All Data Penonton" << endl;
-        cout << "9.  [c] Insert Relasi (Penonton Menonton Film)" << endl;
-        cout << "10. [f] Delete Relasi" << endl;
-        cout << "11. [i] Find Relasi (Cek Film & Penonton Punya Relasi)" << endl;
-        cout << "12. [l] Show Penonton dari Film Tertentu" << endl;
-        cout << "13. [m] Show Film dari Penonton Tertentu" << endl;
-        cout << "14. [n] Show Setiap Film beserta Penonton (+Info Relasi)" << endl;
-        cout << "15. [o] Show Setiap Penonton beserta Film (+Info Relasi)" << endl;
-        cout << "16. [p] Count Jumlah Penonton dari Film Tertentu" << endl;
-        cout << "0. Keluar" << endl;
+        cout << "          CINEMA LOG             " << endl;
+        cout << "   Sistem pencatatan penonton    " << endl;
+        cout << "=================================" << endl;
+        cout << "-- FILM --" << endl;
+        cout << " 1. Tambah film" << endl;
+        cout << " 2. Hapus film" << endl;
+        cout << " 3. Cari film (ID / judul / genre)" << endl;
+        cout << " 4. Daftar film" << endl;
+        cout << "-- PENONTON --" << endl;
+        cout << " 5. Tambah penonton" << endl;
+        cout << " 6. Hapus penonton" << endl;
+        cout << " 7. Cari penonton (ID / nama / kota)" << endl;
+        cout << " 8. Daftar penonton" << endl;
+        cout << "-- RELASI MENONTON --" << endl;
+        cout << " 9. Catat tontonan" << endl;
+        cout << "10. Hapus relasi" << endl;
+        cout << "11. Cek relasi film & penonton" << endl;
+        cout << "12. Riwayat menonton" << endl;
+        cout << "-- LAPORAN --" << endl;
+        cout << "13. Film beserta penonton" << endl;
+        cout << "14. Penonton beserta film" << endl;
+        cout << "15. Penonton dari film tertentu (+jumlah)" << endl;
+        cout << "16. Film dari penonton tertentu" << endl;
+        cout << "17. Ringkasan laporan" << endl;
+        cout << "-- DATA --" << endl;
+        cout << "18. Muat data contoh" << endl;
+        cout << "19. Kosongkan data" << endl;
+        cout << " 0. Keluar" << endl;
         cout << "Pilih menu: ";
         if (!(cin >> pilihan)) {
             if (cin.eof()) {
@@ -61,56 +70,40 @@ int main() {
 
         if (pilihan == 1) {
             Film f;
-            cout << "ID Film      : "; getline(cin, f.id);
-            cout << "Judul Film   : "; getline(cin, f.judul);
-            cout << "Genre Film   : "; getline(cin, f.genre);
-            f.durasi = bacaAngka("Durasi (mnt) : ", 1, 1000);
+            cout << "ID Film        : "; getline(cin, f.id);
+            cout << "Judul          : "; getline(cin, f.judul);
+            cout << "Genre          : "; getline(cin, f.genre);
+            f.durasi = bacaAngka("Durasi (menit) : ", 1, 1000);
             insertFilm(LP, f);
         } else if (pilihan == 2) {
             string id;
-            cout << "Masukkan ID Film yang akan dihapus: ";
+            cout << "ID Film yang dihapus: ";
             getline(cin, id);
             deleteFilm(LP, LR, id);
         } else if (pilihan == 3) {
-            string id;
-            cout << "Masukkan ID Film yang dicari: ";
-            getline(cin, id);
-            adrParent hasil = findFilm(LP, id);
-            if (hasil != NULL) {
-                cout << "[DITEMUKAN] ID: " << hasil->info.id
-                     << " | Judul: " << hasil->info.judul
-                     << " | Genre: " << hasil->info.genre
-                     << " | Durasi: " << hasil->info.durasi << " menit" << endl;
-            } else {
-                cout << "[TIDAK DITEMUKAN] Film dengan ID '" << id << "' tidak ada." << endl;
-            }
+            string kata;
+            cout << "Kata kunci: ";
+            getline(cin, kata);
+            searchFilm(LP, kata);
         } else if (pilihan == 4) {
             showAllFilm(LP);
         } else if (pilihan == 5) {
             Penonton p;
-            cout << "ID Penonton   : "; getline(cin, p.id);
-            cout << "Nama Penonton : "; getline(cin, p.nama);
-            p.umur = bacaAngka("Umur Penonton : ", 1, 120);
-            cout << "Kota Asal     : "; getline(cin, p.kota);
+            cout << "ID Penonton    : "; getline(cin, p.id);
+            cout << "Nama           : "; getline(cin, p.nama);
+            p.umur = bacaAngka("Umur           : ", 1, 120);
+            cout << "Kota asal      : "; getline(cin, p.kota);
             insertPenonton(LC, p);
         } else if (pilihan == 6) {
             string id;
-            cout << "Masukkan ID Penonton yang akan dihapus: ";
+            cout << "ID Penonton yang dihapus: ";
             getline(cin, id);
             deletePenonton(LC, LR, id);
         } else if (pilihan == 7) {
-            string id;
-            cout << "Masukkan ID Penonton yang dicari: ";
-            getline(cin, id);
-            adrChild hasil = findPenonton(LC, id);
-            if (hasil != NULL) {
-                cout << "[DITEMUKAN] ID: " << hasil->info.id
-                     << " | Nama: " << hasil->info.nama
-                     << " | Umur: " << hasil->info.umur << " tahun"
-                     << " | Kota: " << hasil->info.kota << endl;
-            } else {
-                cout << "[TIDAK DITEMUKAN] Penonton dengan ID '" << id << "' tidak ada." << endl;
-            }
+            string kata;
+            cout << "Kata kunci: ";
+            getline(cin, kata);
+            searchPenonton(LC, kata);
         } else if (pilihan == 8) {
             showAllPenonton(LC);
         } else if (pilihan == 9) {
@@ -118,7 +111,7 @@ int main() {
             InfoRelasi info;
             cout << "ID Film          : "; getline(cin, idFilm);
             cout << "ID Penonton      : "; getline(cin, idPenonton);
-            cout << "Tanggal Menonton : "; getline(cin, info.tanggal);
+            cout << "Tanggal (YYYY-MM-DD) : "; getline(cin, info.tanggal);
             info.rating = bacaAngka("Rating (1-10)    : ", 1, 10);
             insertRelasi(LR, LP, LC, idFilm, idPenonton, info);
         } else if (pilihan == 10) {
@@ -137,39 +130,40 @@ int main() {
             } else {
                 adrRelasi R = findRelasi(LR, P, C);
                 if (R != NULL) {
-                    cout << "[DITEMUKAN] '" << C->info.nama << "' memiliki relasi dengan film '" << P->info.judul
-                         << "' | Rating: " << R->info.rating
-                         << " | Tanggal: " << R->info.tanggal << endl;
+                    cout << "[DITEMUKAN] " << C->info.nama << " menonton " << P->info.judul
+                         << " pada " << R->info.tanggal << " | Rating: " << R->info.rating << "/10" << endl;
                 } else {
-                    cout << "[TIDAK DITEMUKAN] '" << C->info.nama << "' dan film '" << P->info.judul
-                         << "' tidak memiliki relasi." << endl;
+                    cout << "[TIDAK DITEMUKAN] " << C->info.nama << " dan " << P->info.judul
+                         << " tidak memiliki relasi." << endl;
                 }
             }
         } else if (pilihan == 12) {
+            showAllRelasi(LR);
+        } else if (pilihan == 13) {
+            showFilmBesertaPenonton(LP, LR);
+        } else if (pilihan == 14) {
+            showPenontonBesertaFilm(LC, LR);
+        } else if (pilihan == 15) {
             string id;
-            cout << "Masukkan ID Film: ";
+            cout << "ID Film: ";
             getline(cin, id);
             showPenontonDariFilm(LP, LR, id);
-        } else if (pilihan == 13) {
-            string id;
-            cout << "Masukkan ID Penonton: ";
-            getline(cin, id);
-            showFilmDariPenonton(LC, LR, id);
-        } else if (pilihan == 14) {
-            showFilmBesertaPenonton(LP, LR);
-        } else if (pilihan == 15) {
-            showPenontonBesertaFilm(LC, LR);
-        } else if (pilihan == 16) {
-            string id;
-            cout << "Masukkan ID Film: ";
-            getline(cin, id);
             adrParent P = findFilm(LP, id);
             if (P != NULL) {
                 cout << "[HASIL] Film '" << P->info.judul << "' ditonton oleh "
                      << countPenontonDariFilm(LR, P) << " penonton." << endl;
-            } else {
-                cout << "[GAGAL] Film dengan ID '" << id << "' tidak ditemukan." << endl;
             }
+        } else if (pilihan == 16) {
+            string id;
+            cout << "ID Penonton: ";
+            getline(cin, id);
+            showFilmDariPenonton(LC, LR, id);
+        } else if (pilihan == 17) {
+            showRingkasan(LP, LC, LR);
+        } else if (pilihan == 18) {
+            muatDataContoh(LP, LC, LR);
+        } else if (pilihan == 19) {
+            kosongkanData(LP, LC, LR);
         } else if (pilihan == 0) {
             cout << "Program selesai." << endl;
         } else {
