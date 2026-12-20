@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/preview"
-exec python3 -m http.server "$PORT" --bind 0.0.0.0
+cd "$(dirname "$0")/../../web"
+exec pnpm exec vite --port "$PORT" --host
