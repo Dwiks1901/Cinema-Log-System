@@ -1,6 +1,7 @@
 #include "mll.h"
 #include <limits>
 
+// Membaca angka dalam rentang [minimal, maksimal]; diulang sampai input valid
 int bacaAngka(string prompt, int minimal, int maksimal) {
     int nilai;
     while (true) {
@@ -30,16 +31,19 @@ int main() {
     int pilihan;
     do {
         cout << "\n=================================" << endl;
-        cout << " CINEMA LOG SYSTEM - PROGRESS 2 " << endl;
+        cout << " CINEMA LOG SYSTEM - PROGRESS 3 " << endl;
         cout << "================================" << endl;
+        cout << " LIST FILM " << endl;
         cout << "1. [a] Insert Data Film" << endl;
         cout << "2. [d] Delete Data Film" << endl;
         cout << "3. [g] Find Data Film" << endl;
         cout << "4. [j] Show All Data Film" << endl;
+        cout << " LIST PENONTON " << endl;
         cout << "5. [b] Insert Data Penonton" << endl;
         cout << "6. [e] Delete Data Penonton" << endl;
         cout << "7. [h] Find Data Penonton" << endl;
         cout << "8. [k] Show All Data Penonton" << endl;
+        cout << " LIST RELASI " << endl;
         cout << "9.  [c] Insert Relasi (Penonton Menonton Film)" << endl;
         cout << "10. [f] Delete Relasi" << endl;
         cout << "11. [i] Find Relasi (Cek Film & Penonton Punya Relasi)" << endl;
@@ -48,6 +52,10 @@ int main() {
         cout << "14. [n] Show Setiap Film beserta Penonton (+Info Relasi)" << endl;
         cout << "15. [o] Show Setiap Penonton beserta Film (+Info Relasi)" << endl;
         cout << "16. [p] Count Jumlah Penonton dari Film Tertentu" << endl;
+        cout << "17. [q] Count Jumlah Film yang Ditonton Penonton Tertentu" << endl;
+        cout << "18. [r] Count Penonton yang Tidak Memiliki Film" << endl;
+        cout << "19. [s] Count Film yang Tidak Memiliki Penonton" << endl;
+        cout << "20. [t] Edit Relasi (Ganti Penonton dari Film / Ganti Film dari Penonton)" << endl;
         cout << "0. Keluar" << endl;
         cout << "Pilih menu: ";
         if (!(cin >> pilihan)) {
@@ -169,6 +177,40 @@ int main() {
                      << countPenontonDariFilm(LR, P) << " penonton." << endl;
             } else {
                 cout << "[GAGAL] Film dengan ID '" << id << "' tidak ditemukan." << endl;
+            }
+        } else if (pilihan == 17) {
+            string id;
+            cout << "Masukkan ID Penonton: ";
+            getline(cin, id);
+            adrChild C = findPenonton(LC, id);
+            if (C != NULL) {
+                cout << "[HASIL] Penonton '" << C->info.nama << "' menonton "
+                     << countFilmDariPenonton(LR, C) << " film." << endl;
+            } else {
+                cout << "[GAGAL] Penonton dengan ID '" << id << "' tidak ditemukan." << endl;
+            }
+        } else if (pilihan == 18) {
+            cout << "[HASIL] Jumlah penonton yang tidak memiliki film: "
+                 << countPenontonTanpaFilm(LC, LR) << endl;
+        } else if (pilihan == 19) {
+            cout << "[HASIL] Jumlah film yang tidak memiliki penonton: "
+                 << countFilmTanpaPenonton(LP, LR) << endl;
+        } else if (pilihan == 20) {
+            cout << "1. Ganti penonton dari film tertentu" << endl;
+            cout << "2. Ganti film dari penonton tertentu" << endl;
+            int sub = bacaAngka("Pilih jenis edit (1/2): ", 1, 2);
+            if (sub == 1) {
+                string idFilm, idLama, idBaru;
+                cout << "ID Film          : "; getline(cin, idFilm);
+                cout << "ID Penonton Lama : "; getline(cin, idLama);
+                cout << "ID Penonton Baru : "; getline(cin, idBaru);
+                editPenontonDariFilm(LR, LP, LC, idFilm, idLama, idBaru);
+            } else {
+                string idPenonton, idLama, idBaru;
+                cout << "ID Penonton  : "; getline(cin, idPenonton);
+                cout << "ID Film Lama : "; getline(cin, idLama);
+                cout << "ID Film Baru : "; getline(cin, idBaru);
+                editFilmDariPenonton(LR, LP, LC, idPenonton, idLama, idBaru);
             }
         } else if (pilihan == 0) {
             cout << "Program selesai." << endl;
