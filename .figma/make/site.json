@@ -1,0 +1,10 @@
+{
+  "description": "Provides a live preview of an existing application and its assets, helping teams verify setup and deployment readiness while identifying blockers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

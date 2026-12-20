@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+mkdir -p /tmp/cpp-build
+exec g++ -std=c++17 -o /tmp/cpp-build/app main.cpp mll.cpp
