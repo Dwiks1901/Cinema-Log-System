@@ -1,7 +1,6 @@
 #include "mll.h"
 #include <limits>
 
-// Membaca angka dalam rentang [minimal, maksimal]; diulang sampai input valid
 int bacaAngka(string prompt, int minimal, int maksimal) {
     int nilai;
     while (true) {
@@ -33,17 +32,14 @@ int main() {
         cout << "\n=================================" << endl;
         cout << " CINEMA LOG SYSTEM - PROGRESS 3 " << endl;
         cout << "================================" << endl;
-        cout << " LIST FILM " << endl;
         cout << "1. [a] Insert Data Film" << endl;
         cout << "2. [d] Delete Data Film" << endl;
         cout << "3. [g] Find Data Film" << endl;
         cout << "4. [j] Show All Data Film" << endl;
-        cout << " LIST PENONTON " << endl;
         cout << "5. [b] Insert Data Penonton" << endl;
         cout << "6. [e] Delete Data Penonton" << endl;
         cout << "7. [h] Find Data Penonton" << endl;
         cout << "8. [k] Show All Data Penonton" << endl;
-        cout << " LIST RELASI " << endl;
         cout << "9.  [c] Insert Relasi (Penonton Menonton Film)" << endl;
         cout << "10. [f] Delete Relasi" << endl;
         cout << "11. [i] Find Relasi (Cek Film & Penonton Punya Relasi)" << endl;

@@ -29,7 +29,6 @@ adrChild alokasiPenonton(Penonton data) {
 }
 
 
-// Fungsi bantu internal: melepas satu elemen relasi dari List Relasi
 static void lepasRelasi(ListRelasi &LR, adrRelasi R) {
     if (LR.first == NULL || R == NULL) return;
     if (LR.first == R) {
@@ -96,7 +95,6 @@ void deleteFilm(ListParent &LP, ListRelasi &LR, string id) {
         return;
     }
 
-    // hapus semua relasi yang menunjuk ke film ini agar tidak ada pointer menggantung
     int jumlahRelasi = 0;
     adrRelasi R = LR.first;
     while (R != NULL) {
@@ -185,7 +183,6 @@ void deletePenonton(ListChild &LC, ListRelasi &LR, string id) {
         return;
     }
 
-    // hapus semua relasi yang menunjuk ke penonton ini agar tidak ada pointer menggantung
     int jumlahRelasi = 0;
     adrRelasi R = LR.first;
     while (R != NULL) {
@@ -237,8 +234,6 @@ void showAllPenonton(ListChild LC) {
 }
 
 
-/* ===================== PROGRESS 2 : LIST RELASI ===================== */
-
 adrRelasi alokasiRelasi(adrParent P, adrChild C, InfoRelasi info) {
     adrRelasi R = new elmRelasi;
     R->info = info;
@@ -248,7 +243,6 @@ adrRelasi alokasiRelasi(adrParent P, adrChild C, InfoRelasi info) {
     return R;
 }
 
-// [i] mencari relasi antara film P dan penonton C (NULL jika tidak ada)
 adrRelasi findRelasi(ListRelasi LR, adrParent P, adrChild C) {
     adrRelasi R = LR.first;
     while (R != NULL) {
@@ -260,7 +254,6 @@ adrRelasi findRelasi(ListRelasi LR, adrParent P, adrChild C) {
     return NULL;
 }
 
-// [c] insert relasi: penonton menonton film, menjadi elemen terakhir List Relasi
 void insertRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, string idPenonton, InfoRelasi info) {
     adrParent P = findFilm(LP, idFilm);
     if (P == NULL) {
@@ -294,7 +287,6 @@ void insertRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, st
     cout << "[BERHASIL] Relasi '" << C->info.nama << "' menonton '" << P->info.judul << "' berhasil ditambahkan." << endl;
 }
 
-// [f] delete relasi: hanya relasi yang dihapus, data film dan penonton tetap ada
 void deleteRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, string idPenonton) {
     adrParent P = findFilm(LP, idFilm);
     adrChild C = findPenonton(LC, idPenonton);
@@ -311,7 +303,6 @@ void deleteRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, st
     cout << "[BERHASIL] Relasi '" << C->info.nama << "' menonton '" << P->info.judul << "' berhasil dihapus." << endl;
 }
 
-// [l] show data penonton dari film tertentu
 void showPenontonDariFilm(ListParent LP, ListRelasi LR, string idFilm) {
     adrParent P = findFilm(LP, idFilm);
     if (P == NULL) {
@@ -336,7 +327,6 @@ void showPenontonDariFilm(ListParent LP, ListRelasi LR, string idFilm) {
     }
 }
 
-// [m] show data film dari penonton tertentu
 void showFilmDariPenonton(ListChild LC, ListRelasi LR, string idPenonton) {
     adrChild C = findPenonton(LC, idPenonton);
     if (C == NULL) {
@@ -361,7 +351,6 @@ void showFilmDariPenonton(ListChild LC, ListRelasi LR, string idPenonton) {
     }
 }
 
-// [n] show setiap film beserta penonton yang berelasi, termasuk info relasi
 void showFilmBesertaPenonton(ListParent LP, ListRelasi LR) {
     if (LP.first == NULL) {
         cout << "[INFO] List Film kosong." << endl;
@@ -392,7 +381,6 @@ void showFilmBesertaPenonton(ListParent LP, ListRelasi LR) {
     }
 }
 
-// [o] show setiap penonton beserta film yang berelasi, termasuk info relasi
 void showPenontonBesertaFilm(ListChild LC, ListRelasi LR) {
     if (LC.first == NULL) {
         cout << "[INFO] List Penonton kosong." << endl;
@@ -423,7 +411,6 @@ void showPenontonBesertaFilm(ListChild LC, ListRelasi LR) {
     }
 }
 
-// [p] count jumlah penonton dari film tertentu
 int countPenontonDariFilm(ListRelasi LR, adrParent P) {
     int jumlah = 0;
     adrRelasi R = LR.first;
@@ -437,9 +424,6 @@ int countPenontonDariFilm(ListRelasi LR, adrParent P) {
 }
 
 
-/* ===================== PROGRESS 3 : COUNT LANJUTAN ===================== */
-
-// [q] count jumlah film yang ditonton oleh penonton tertentu
 int countFilmDariPenonton(ListRelasi LR, adrChild C) {
     int jumlah = 0;
     adrRelasi R = LR.first;
@@ -452,7 +436,6 @@ int countFilmDariPenonton(ListRelasi LR, adrChild C) {
     return jumlah;
 }
 
-// [r] count penonton yang tidak memiliki film (tidak punya relasi sama sekali)
 int countPenontonTanpaFilm(ListChild LC, ListRelasi LR) {
     int jumlah = 0;
     adrChild C = LC.first;
@@ -465,7 +448,6 @@ int countPenontonTanpaFilm(ListChild LC, ListRelasi LR) {
     return jumlah;
 }
 
-// [s] count film yang tidak memiliki penonton (tidak punya relasi sama sekali)
 int countFilmTanpaPenonton(ListParent LP, ListRelasi LR) {
     int jumlah = 0;
     adrParent P = LP.first;
@@ -479,9 +461,6 @@ int countFilmTanpaPenonton(ListParent LP, ListRelasi LR) {
 }
 
 
-/* ===================== PROGRESS 3 : EDIT RELASI ===================== */
-
-// [t] ganti penonton dari film tertentu: relasi (film, penonton lama) menjadi (film, penonton baru)
 void editPenontonDariFilm(ListRelasi &LR, ListParent LP, ListChild LC,
                           string idFilm, string idPenontonLama, string idPenontonBaru) {
     adrParent P = findFilm(LP, idFilm);
@@ -513,12 +492,11 @@ void editPenontonDariFilm(ListRelasi &LR, ListParent LP, ListChild LC,
         return;
     }
 
-    R->child = baru;    // cukup mengubah pointer child pada elemen relasi
+    R->child = baru;    
     cout << "[BERHASIL] Film '" << P->info.judul << "': penonton '" << lama->info.nama
          << "' diganti menjadi '" << baru->info.nama << "'." << endl;
 }
 
-// [t] ganti film dari penonton tertentu: relasi (film lama, penonton) menjadi (film baru, penonton)
 void editFilmDariPenonton(ListRelasi &LR, ListParent LP, ListChild LC,
                           string idPenonton, string idFilmLama, string idFilmBaru) {
     adrChild C = findPenonton(LC, idPenonton);
@@ -550,7 +528,7 @@ void editFilmDariPenonton(ListRelasi &LR, ListParent LP, ListChild LC,
         return;
     }
 
-    R->parent = baru;   // cukup mengubah pointer parent pada elemen relasi
+    R->parent = baru;
     cout << "[BERHASIL] Penonton '" << C->info.nama << "': film '" << lama->info.judul
          << "' diganti menjadi '" << baru->info.judul << "'." << endl;
 }

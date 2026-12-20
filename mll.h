@@ -76,27 +76,24 @@ void deletePenonton(ListChild &LC, ListRelasi &LR, string id);
 adrChild findPenonton(ListChild LC, string id);   
 void showAllPenonton(ListChild LC);                
 
-/* ===================== PROGRESS 2 : LIST RELASI & PENELUSURAN ===================== */
 adrRelasi alokasiRelasi(adrParent P, adrChild C, InfoRelasi info);
 
-void insertRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, string idPenonton, InfoRelasi info);  // [c]
-void deleteRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, string idPenonton);                   // [f]
-adrRelasi findRelasi(ListRelasi LR, adrParent P, adrChild C);                                                       // [i]
+void insertRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, string idPenonton, InfoRelasi info);  
+void deleteRelasi(ListRelasi &LR, ListParent LP, ListChild LC, string idFilm, string idPenonton);                   
+adrRelasi findRelasi(ListRelasi LR, adrParent P, adrChild C);                                                       
 
-void showPenontonDariFilm(ListParent LP, ListRelasi LR, string idFilm);          // [l]
-void showFilmDariPenonton(ListChild LC, ListRelasi LR, string idPenonton);       // [m]
-void showFilmBesertaPenonton(ListParent LP, ListRelasi LR);                      // [n]
-void showPenontonBesertaFilm(ListChild LC, ListRelasi LR);                       // [o]
-int countPenontonDariFilm(ListRelasi LR, adrParent P);                           // [p]
-
-/* ===================== PROGRESS 3 : COUNT LANJUTAN & EDIT RELASI ===================== */
-int countFilmDariPenonton(ListRelasi LR, adrChild C);                            // [q]
-int countPenontonTanpaFilm(ListChild LC, ListRelasi LR);                         // [r]
-int countFilmTanpaPenonton(ListParent LP, ListRelasi LR);                        // [s]
+void showPenontonDariFilm(ListParent LP, ListRelasi LR, string idFilm);          
+void showFilmDariPenonton(ListChild LC, ListRelasi LR, string idPenonton);      
+void showFilmBesertaPenonton(ListParent LP, ListRelasi LR);                     
+void showPenontonBesertaFilm(ListChild LC, ListRelasi LR);                      
+int countPenontonDariFilm(ListRelasi LR, adrParent P);                         
+int countFilmDariPenonton(ListRelasi LR, adrChild C);                            
+int countPenontonTanpaFilm(ListChild LC, ListRelasi LR);                        
+int countFilmTanpaPenonton(ListParent LP, ListRelasi LR);                        
 
 void editPenontonDariFilm(ListRelasi &LR, ListParent LP, ListChild LC,
-                          string idFilm, string idPenontonLama, string idPenontonBaru);   // [t] ganti penonton dari film
+                          string idFilm, string idPenontonLama, string idPenontonBaru);   
 void editFilmDariPenonton(ListRelasi &LR, ListParent LP, ListChild LC,
-                          string idPenonton, string idFilmLama, string idFilmBaru);       // [t] ganti film dari penonton
+                          string idPenonton, string idFilmLama, string idFilmBaru);       
 
 #endif 
