@@ -4,7 +4,7 @@
 int bacaAngka(string prompt, int minimal, int maksimal) {
     int nilai;
     while (true) {
-        cout << prompt;da
+        cout << prompt;
         if (cin >> nilai && nilai >= minimal && nilai <= maksimal) {
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return nilai;
