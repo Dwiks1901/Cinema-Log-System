@@ -12,7 +12,7 @@ void createListPenonton(ListChild &LC) {
 void createListRelasi(ListRelasi &LR) {
     LR.first = NULL;
 }
-
+ 
 adrParent alokasiFilm(Film data) {
     adrParent P = new elmParent;
     P->info = data;
